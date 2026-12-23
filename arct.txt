@@ -1,0 +1,99 @@
+                         app.py
+                           │
+                           ▼
+                    graph/builder.py
+                           │
+                           ▼
+                     SUPERVISOR
+                           │
+               supervisor_router
+                           │
+        ┌──────────────────┼──────────────────┐
+        │                  │                  │
+        ▼                  ▼                  ▼
+    RESEARCH              RAG               TOOLS
+      AGENT              AGENT              AGENT
+        │
+        ▼
+graph/research_graph.py
+        │
+        ▼
+     PLANNER
+        │
+   planner_router
+        │
+        ▼
+     CHATBOT
+        │
+  chatbot_router
+        │
+    ┌───┴────┐
+    │        │
+    ▼        ▼
+  TOOLS   REFLECTION
+    │        │
+    └───┬────┘
+        ▼
+   Research Result
+        │
+        ▼
+    SUPERVISOR
+        │
+        ▼
+      WRITER
+        │
+        ▼
+       END
+
+
+                         USER
+                           │
+                           ▼
+                  ┌─────────────────┐
+                  │ Input / Guardrail│
+                  └────────┬────────┘
+                           │
+                           ▼
+                  ┌─────────────────┐
+                  │     Planner     │
+                  │   Reason/Plan   │
+                  └────────┬────────┘
+                           │
+                           ▼
+                  ┌─────────────────┐
+                  │   Supervisor    │
+                  │ Agent Selection │
+                  └────────┬────────┘
+                           │
+          ┌────────────────┼─────────────────┐
+          ▼                ▼                 ▼
+      Research            RAG              Tools
+          │                │                 │
+          ▼                ▼                 ▼
+      Web Search       Retrieval        APIs / DB
+          │                │                 │
+          └────────────────┼─────────────────┘
+                           │
+                           ▼
+                  ┌─────────────────┐
+                  │   Reflection    │
+                  │ Verify Results  │
+                  └────────┬────────┘
+                           │
+                     ┌─────┴─────┐
+                     │           │
+                   Good        Bad
+                     │           │
+                     ▼           └──→ Retry
+                  ┌───────────────┐
+                  │     Writer     │
+                  └───────┬───────┘
+                          │
+                          ▼
+                  ┌─────────────────┐
+                  │ Safety/Quality  │
+                  │    Check        │
+                  └───────┬─────────┘
+                          │
+                          ▼
+                        USER
